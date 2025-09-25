@@ -2,15 +2,14 @@ import { useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Save, Download, Layers } from "lucide-react";
-import UnifiedEditor from "@/components/screenplay/unified-editor";
-import PaginatedUnifiedEditor from "@/components/screenplay/paginated-unified-editor";
+import TiptapEditor from "@/components/screenplay/tiptap-editor";
 import Sidebar from "@/components/screenplay/sidebar";
 import StatusBar from "@/components/screenplay/status-bar";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ScreenplayEditor() {
   const [content, setContent] = useState("");
-  const [viewMode, setViewMode] = useState<'simple' | 'paginated'>('simple');
+
   const [stats, setStats] = useState({
     scenes: 0,
     words: 0,
@@ -45,17 +44,7 @@ export default function ScreenplayEditor() {
     });
   };
 
-  const toggleViewMode = () => {
-    const newMode = viewMode === 'simple' ? 'paginated' : 'simple';
-    setViewMode(newMode);
 
-    toast({
-      title: "تم تغيير وضع العرض",
-      description: newMode === 'paginated' ?
-        "الترقيم التلقائي للصفحات مُفعَّل" :
-        "الوضع البسيط مُفعَّل",
-    });
-  };
 
   const updateStats = (newContent: string) => {
     setContent(newContent);
@@ -94,15 +83,7 @@ export default function ScreenplayEditor() {
               </h1>
             </div>
             <div className="flex items-center space-x-2 space-x-reverse">
-              <Button
-                onClick={toggleViewMode}
-                variant={viewMode === 'paginated' ? 'default' : 'outline'}
-                size="sm"
-                data-testid="button-view-mode"
-              >
-                <Layers className="w-3 h-3 ml-1" />
-                {viewMode === 'paginated' ? 'صفحات متعددة' : 'صفحة واحدة'}
-              </Button>
+
               <Button
                 onClick={handleSave}
                 size="sm"
@@ -136,25 +117,14 @@ export default function ScreenplayEditor() {
             </Card>
           </div>
 
-          {/* Dynamic Editor - Switches between modes */}
+          {/* Tiptap Editor */}
           <div className="lg:col-span-4 flex justify-center">
-            {viewMode === 'paginated' ? (
-              <div className="w-full max-w-5xl">
-                <Card className="overflow-hidden">
-                  <PaginatedUnifiedEditor
-                    content={content}
-                    onContentChange={updateStats}
-                  />
-                </Card>
-              </div>
-            ) : (
-              <div className="screenplay-container">
-                <UnifiedEditor
-                  content={content}
-                  onContentChange={updateStats}
-                />
-              </div>
-            )}
+            <div className="w-full max-w-5xl">
+              <TiptapEditor
+                content={content}
+                onContentChange={updateStats}
+              />
+            </div>
           </div>
         </div>
       </div>

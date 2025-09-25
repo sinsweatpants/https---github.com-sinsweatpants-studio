@@ -5,6 +5,10 @@ import { parseAndFormat, createPagedHTML } from "@/lib/screenplay-parser";
 import { useToast } from "@/hooks/use-toast";
 import PaginatedEditor from "./paginated-editor";
 
+// Import enhanced screenplay parser
+import enhancedParser from '@/lib/enhanced-screenplay-parser';
+const { enhancedParseAndFormat } = enhancedParser;
+
 interface ScreenplayEditorProps {
   content: string;
   onContentChange: (content: string) => void;
@@ -32,7 +36,7 @@ export default function ScreenplayEditor({ content, onContentChange }: Screenpla
         if (editorRef.current) {
           const textToFormat = extractTextFromDiv(editorRef.current);
           console.log('Text to format:', JSON.stringify(textToFormat));
-          const formatted = parseAndFormat(textToFormat);
+          const formatted = enhancedParseAndFormat(textToFormat);
           console.log('Formatted HTML:', formatted);
           
           if (editorRef.current.innerHTML !== formatted) {
@@ -113,7 +117,7 @@ export default function ScreenplayEditor({ content, onContentChange }: Screenpla
   const handlePaste = useCallback((e: React.ClipboardEvent) => {
     e.preventDefault();
     const text = e.clipboardData.getData('text/plain');
-    const formatted = parseAndFormat(text);
+    const formatted = enhancedParseAndFormat(text);
     
     if (editorRef.current) {
       // Clear existing content and insert formatted content
@@ -136,7 +140,7 @@ export default function ScreenplayEditor({ content, onContentChange }: Screenpla
       setUndoStack(prev => prev.slice(0, -1));
       
       if (editorRef.current) {
-        const formatted = parseAndFormat(previous);
+        const formatted = enhancedParseAndFormat(previous);
         editorRef.current.innerHTML = formatted;
         onContentChange(previous);
       }
@@ -151,7 +155,7 @@ export default function ScreenplayEditor({ content, onContentChange }: Screenpla
       setRedoStack(prev => prev.slice(0, -1));
       
       if (editorRef.current) {
-        const formatted = parseAndFormat(next);
+        const formatted = enhancedParseAndFormat(next);
         editorRef.current.innerHTML = formatted;
         onContentChange(next);
       }
@@ -161,7 +165,7 @@ export default function ScreenplayEditor({ content, onContentChange }: Screenpla
   const handleFormat = () => {
     if (editorRef.current) {
       const text = editorRef.current.textContent || "";
-      const formatted = parseAndFormat(text);
+      const formatted = enhancedParseAndFormat(text);
       editorRef.current.innerHTML = formatted;
       
       toast({
@@ -175,7 +179,7 @@ export default function ScreenplayEditor({ content, onContentChange }: Screenpla
   useEffect(() => {
     const timer = setTimeout(() => {
       if (editorRef.current && content) {
-        const formatted = parseAndFormat(content);
+        const formatted = enhancedParseAndFormat(content);
         if (editorRef.current.innerHTML !== formatted) {
           editorRef.current.innerHTML = formatted;
         }
@@ -275,7 +279,7 @@ export default function ScreenplayEditor({ content, onContentChange }: Screenpla
         data-testid="editor-main"
         suppressContentEditableWarning={true}
         dangerouslySetInnerHTML={{
-          __html: parseAndFormat(`بسم الله الرحمن الرحيم
+          __html: enhancedParseAndFormat(`بسم الله الرحمن الرحيم
 
 مشهد 1 - خارجي - نهار
 شارع في وسط المدينة

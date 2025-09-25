@@ -1,0 +1,132 @@
+/* Tiptap Editor Styles for Arabic Screenplay */
+.tiptap {
+  outline: none;
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-arabic), 'Times New Roman', serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+.tiptap .basmala {
+  text-align: left;
+  margin: 0 0 2rem 0;
+  font-weight: bold;
+  font-size: 18pt;
+  color: hsl(var(--primary));
+}
+
+.tiptap .scene-header-container {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: hsl(var(--muted));
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.tiptap .scene-header-top-line {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0rem 0 0 0;
+  direction: rtl;
+}
+
+.tiptap .scene-header-1 {
+  font-weight: bold;
+  font-size: 16pt;
+  color: hsl(var(--primary));
+}
+
+.tiptap .scene-header-2 {
+  font-weight: normal;
+  font-size: 14pt;
+  color: hsl(var(--muted-foreground));
+}
+
+.tiptap .scene-header-3 {
+  text-align: center;
+  font-weight: bold;
+  margin: 0;
+  font-size: 13pt;
+  color: hsl(var(--foreground));
+}
+
+.tiptap .action {
+  text-align: right;
+  margin: 0rem 0;
+  color: hsl(var(--foreground));
+}
+
+.tiptap .dialogue-block {
+  margin: 15px 0;
+  background: hsl(var(--accent));
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.tiptap .character-name {
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0rem auto 0 auto;
+  width: 2.5in;
+  color: hsl(var(--primary));
+}
+
+.tiptap .parenthetical {
+  text-align: center;
+  font-style: italic;
+  margin: 0 auto;
+  width: 2.0in;
+  color: hsl(var(--muted-foreground));
+}
+
+.tiptap .dialogue-text {
+  text-align: center;
+  margin: 0 auto 0.3rem auto;
+  width: 2.5in;
+  line-height: 1.2;
+  color: hsl(var(--foreground));
+}
+
+.tiptap p {
+  margin: 1em 0;
+  text-align: right;
+}
+
+.tiptap h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 2rem 0 1rem 0;
+}
+
+.tiptap h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 1.5rem 0 0.75rem 0;
+}
+
+.tiptap h3 {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.tiptap ul, .tiptap ol {
+  margin: 1rem 0;
+  padding-right: 1.5rem;
+}
+
+.tiptap li {
+  margin: 0.25rem 0;
+}
+
+.tiptap strong {
+  font-weight: bold;
+}
+
+.tiptap em {
+  font-style: italic;
+}

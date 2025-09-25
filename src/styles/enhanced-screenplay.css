@@ -1,0 +1,441 @@
+/* Enhanced Screenplay Styles - تنسيقات السيناريو المحسنة */
+/* مستخرجة من تحليل مجلد srcv مع التحسينات المتقدمة */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+/* Enhanced A4 Screenplay Container */
+.screenplay-container {
+  width: 210mm;
+  max-width: 210mm;
+  min-height: 297mm;
+  background: white;
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  font-family: var(--font-arabic), 'Amiri', 'Times New Roman', serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  direction: rtl;
+  text-align: right;
+  page-break-after: always;
+}
+
+/* Enhanced Global Background */
+body {
+  background-color: #f5f5f5 !important;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-arabic), 'Amiri', serif;
+}
+
+/* Enhanced Basmala Styling */
+.basmala {
+  text-align: left !important;
+  margin: 0 0 2rem 0;
+  font-weight: bold;
+  font-size: 18pt;
+  color: hsl(var(--primary));
+  font-family: var(--font-arabic), 'Amiri', serif;
+  padding: 10px 0;
+  border-bottom: 2px solid hsl(var(--primary));
+}
+
+/* Enhanced Scene Header Container */
+.scene-header-container {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, hsl(var(--muted)), hsl(var(--accent)));
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid hsl(var(--primary));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.scene-header-top-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 10px 0;
+  direction: rtl;
+  padding-bottom: 8px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.scene-header-1 {
+  font-weight: bold;
+  font-size: 16pt;
+  color: hsl(var(--primary));
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.scene-header-2 {
+  font-weight: normal;
+  font-size: 14pt;
+  color: hsl(var(--muted-foreground));
+  font-style: italic;
+}
+
+.scene-header-3 {
+  text-align: center;
+  font-weight: bold;
+  margin: 10px 0 0 0;
+  font-size: 13pt;
+  color: hsl(var(--foreground));
+  background: rgba(255, 255, 255, 0.5);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+/* Enhanced Action Styling */
+.action {
+  text-align: right;
+  margin: 1rem 0;
+  color: hsl(var(--foreground));
+  font-size: 12pt;
+  line-height: 1.6;
+  padding: 5px 0;
+  border-right: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.action:hover {
+  border-right-color: hsl(var(--muted-foreground));
+}
+
+/* Enhanced Dialogue Block */
+.dialogue-block {
+  margin: 20px 0;
+  background: linear-gradient(135deg, hsl(var(--accent)), rgba(255, 255, 255, 0.8));
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.dialogue-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, hsl(var(--primary)), hsl(var(--accent)));
+  border-radius: 0 10px 10px 0;
+}
+
+/* Enhanced Character Name */
+.character-name {
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 0 auto 15px auto;
+  width: 2.5in;
+  color: hsl(var(--primary));
+  font-size: 13pt;
+  letter-spacing: 1px;
+  padding: 8px 0;
+  border-bottom: 2px solid hsl(var(--primary));
+  position: relative;
+}
+
+.character-name::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 2px;
+  background: hsl(var(--accent));
+}
+
+/* Enhanced Parenthetical */
+.parenthetical {
+  text-align: center;
+  font-style: italic;
+  margin: 10px auto;
+  width: 2.0in;
+  color: hsl(var(--muted-foreground));
+  font-size: 11pt;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 5px 10px;
+  border-radius: 15px;
+  border: 1px dashed hsl(var(--muted-foreground));
+}
+
+/* Enhanced Dialogue Text */
+.dialogue-text {
+  text-align: center;
+  margin: 0 auto 10px auto;
+  width: 2.5in;
+  line-height: 1.4;
+  color: hsl(var(--foreground));
+  font-size: 12pt;
+  padding: 5px 0;
+  position: relative;
+}
+
+/* Enhanced Transition */
+.transition {
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 2rem 0;
+  color: hsl(var(--primary));
+  font-size: 12pt;
+  letter-spacing: 2px;
+  padding: 15px 0;
+  border-top: 2px solid hsl(var(--primary));
+  border-bottom: 2px solid hsl(var(--primary));
+  background: linear-gradient(90deg, transparent, hsl(var(--muted)), transparent);
+}
+
+/* Enhanced Editor Container */
+.editor-container {
+  padding: 1in 1in 1in 1.5in;
+  min-height: calc(297mm - 2in);
+  border: none;
+  background: transparent;
+  direction: rtl;
+  outline: none;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-y: auto;
+  position: relative;
+  font-family: var(--font-arabic), 'Amiri', serif;
+}
+
+/* Enhanced Pagination Container */
+.screenplay-pages-container {
+  background: linear-gradient(135deg, #f5f5f5, #e5e7eb);
+  padding: 30px;
+  min-height: 100vh;
+  border-radius: 0 0 12px 12px;
+  cursor: text;
+  position: relative;
+}
+
+.screenplay-pages-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+}
+
+/* Enhanced Page Styling */
+.page {
+  width: 210mm;
+  height: 297mm;
+  background: white;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+}
+
+.page:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+.page-content {
+  padding: 1in 1in 1in 1.5in;
+  height: calc(297mm - 2in);
+  overflow: hidden;
+  direction: rtl;
+  box-sizing: border-box;
+  font-family: var(--font-arabic), 'Amiri', serif;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+/* Enhanced Page Footer */
+.page-footer {
+  position: absolute;
+  bottom: 0.5in;
+  left: 1in;
+  font-size: 10pt;
+  color: #666;
+  font-family: var(--font-arabic), 'Amiri', serif;
+  z-index: 10;
+  background: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+/* Enhanced Page Separator */
+.page-separator {
+  height: 20px;
+  background: linear-gradient(90deg, #fbbf24, #f59e0b, #d97706);
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(251, 191, 36, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-separator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Enhanced Editing States */
+.screenplay-pages-container[contenteditable="true"] {
+  border: 3px dashed #0ea5e9;
+  animation: editPulse 3s infinite;
+}
+
+.screenplay-pages-container[contenteditable="false"] {
+  border: 2px solid #e5e7eb;
+  cursor: default;
+}
+
+@keyframes editPulse {
+  0%, 100% { 
+    border-color: #0ea5e9; 
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4);
+  }
+  50% { 
+    border-color: #22c55e; 
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+}
+
+/* Enhanced Responsive Design */
+@media screen and (max-width: 1024px) {
+  .page {
+    width: 95vw;
+    height: auto;
+    min-height: 297mm;
+  }
+  
+  .page-content {
+    padding: 0.75in 0.75in 0.75in 1.25in;
+    height: auto;
+    min-height: calc(297mm - 1.5in);
+  }
+  
+  .character-name {
+    width: 2.2in;
+  }
+  
+  .parenthetical {
+    width: 1.8in;
+  }
+  
+  .dialogue-text {
+    width: 2.2in;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .screenplay-pages-container {
+    padding: 15px;
+  }
+  
+  .page {
+    width: 98vw;
+    border-radius: 4px;
+  }
+  
+  .page-content {
+    padding: 0.5in 0.5in 0.5in 1in;
+  }
+  
+  .character-name {
+    width: 2in;
+  }
+  
+  .parenthetical {
+    width: 1.5in;
+  }
+  
+  .dialogue-text {
+    width: 2in;
+  }
+}
+
+/* Enhanced Print Styles */
+@media print {
+  body {
+    background: white !important;
+  }
+  
+  .screenplay-pages-container {
+    background: white;
+    padding: 0;
+  }
+  
+  .page {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    page-break-after: always;
+  }
+  
+  .page-content {
+    padding: 1in 1in 1in 1.5in !important;
+    height: calc(297mm - 2in) !important;
+  }
+  
+  .page:last-child {
+    page-break-after: avoid;
+  }
+  
+  .page-separator {
+    display: none;
+  }
+  
+  .toolbar {
+    display: none;
+  }
+}
+
+/* Enhanced Accessibility */
+.screenplay-container:focus-within {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 4px;
+}
+
+.dialogue-block:focus-within {
+  transform: scale(1.02);
+  transition: transform 0.2s ease;
+}
+
+/* Enhanced Visual Feedback */
+.scene-header-container:hover {
+  background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--muted)));
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+.transition:hover {
+  background: linear-gradient(90deg, hsl(var(--muted)), hsl(var(--accent)), hsl(var(--muted)));
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}

@@ -3,6 +3,9 @@ import { Button } from "@/components/ui/button";
 import { AlignLeft, Undo, Redo } from "lucide-react";
 import { parseAndFormat, createPagedHTML } from "@/lib/screenplay-parser";
 import { useToast } from "@/hooks/use-toast";
+import AdvancedPaginationEngine from "@/lib/advanced-pagination-engine";
+import enhancedParser from '@/lib/enhanced-screenplay-parser';
+const { enhancedParseAndFormat } = enhancedParser;
 
 interface PaginatedEditorProps {
   content: string;
@@ -83,7 +86,7 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
       setTimeout(() => {
         if (editorRef.current) {
           const textToFormat = extractTextFromDiv(editorRef.current);
-          const pagedHTML = createPagedHTML(textToFormat);
+          const pagedHTML = AdvancedPaginationEngine.createPaginatedHTML(textToFormat);
           
           if (editorRef.current.innerHTML !== pagedHTML) {
             // Save cursor position
@@ -162,7 +165,7 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
   const handlePaste = useCallback((e: React.ClipboardEvent) => {
     e.preventDefault();
     const text = e.clipboardData.getData('text/plain');
-    const pagedHTML = createPagedHTML(text);
+    const pagedHTML = AdvancedPaginationEngine.createPaginatedHTML(text);
     
     if (editorRef.current) {
       editorRef.current.innerHTML = pagedHTML;
@@ -188,7 +191,7 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
       setUndoStack(prev => prev.slice(0, -1));
       
       if (editorRef.current) {
-        const pagedHTML = createPagedHTML(previous);
+        const pagedHTML = AdvancedPaginationEngine.createPaginatedHTML(previous);
         editorRef.current.innerHTML = pagedHTML;
         onContentChange(previous);
         
@@ -206,7 +209,7 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
       setRedoStack(prev => prev.slice(0, -1));
       
       if (editorRef.current) {
-        const pagedHTML = createPagedHTML(next);
+        const pagedHTML = AdvancedPaginationEngine.createPaginatedHTML(next);
         editorRef.current.innerHTML = pagedHTML;
         onContentChange(next);
         
@@ -219,7 +222,7 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
   const handleFormat = () => {
     if (editorRef.current) {
       const text = editorRef.current.textContent || "";
-      const pagedHTML = createPagedHTML(text);
+      const pagedHTML = AdvancedPaginationEngine.createPaginatedHTML(text);
       editorRef.current.innerHTML = pagedHTML;
       
       const { totalPages } = paginateContent(text);
@@ -235,7 +238,7 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
   // Initialize with sample content
   useEffect(() => {
     if (editorRef.current && content) {
-      const pagedHTML = createPagedHTML(content);
+      const pagedHTML = AdvancedPaginationEngine.createPaginatedHTML(content);
       if (editorRef.current.innerHTML !== pagedHTML) {
         editorRef.current.innerHTML = pagedHTML;
       }
@@ -293,7 +296,7 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
         data-testid="editor-main"
         suppressContentEditableWarning={true}
         dangerouslySetInnerHTML={{
-          __html: createPagedHTML(`بسم الله الرحمن الرحيم
+          __html: AdvancedPaginationEngine.createPaginatedHTML(`بسم الله الرحمن الرحيم
 
 مشهد 1 - خارجي - نهار
 شارع في وسط المدينة

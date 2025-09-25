@@ -1,3 +1,6 @@
+// Advanced Pagination Engine - محرك الترقيم المتقدم
+// مستخرج من تحليل مجلد srcv مع تحسينات A4
+
 type BuildFn = () => HTMLElement;
 
 interface PageRefs {
@@ -15,12 +18,40 @@ function outerHeight(el: HTMLElement): number {
 function createPage(pageNo: number): PageRefs {
   const page = document.createElement('div');
   page.className = 'page';
+  page.style.cssText = `
+    width: 210mm;
+    height: 297mm;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  `;
 
   const content = document.createElement('div');
   content.className = 'page-content';
+  content.style.cssText = `
+    padding: 1in 1in 1in 1.5in;
+    height: calc(297mm - 2in);
+    overflow: hidden;
+    direction: rtl;
+    box-sizing: border-box;
+    font-family: var(--font-arabic), 'Times New Roman', serif;
+    font-size: 12pt;
+    line-height: 1.5;
+  `;
 
   const footer = document.createElement('div');
   footer.className = 'page-footer';
+  footer.style.cssText = `
+    position: absolute;
+    bottom: 0.5in;
+    left: 1in;
+    font-size: 10pt;
+    color: #666;
+    font-family: var(--font-arabic);
+    z-index: 10;
+  `;
   footer.textContent = String(pageNo);
 
   page.appendChild(content);
@@ -33,6 +64,13 @@ function createPage(pageNo: number): PageRefs {
 function createSeparator(): HTMLElement {
   const sep = document.createElement('div');
   sep.className = 'page-separator';
+  sep.style.cssText = `
+    height: 20px;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    margin: 10px 0;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  `;
   return sep;
 }
 
@@ -153,16 +191,40 @@ export class AdvancedPaginationEngine {
     this.appendBlock(() => {
       const wrap = document.createElement('div');
       wrap.className = 'scene-header-container';
+      wrap.style.cssText = `
+        width: 100%;
+        overflow: hidden;
+        margin-bottom: 20px;
+        background: hsl(var(--muted));
+        padding: 10px;
+        border-radius: 6px;
+      `;
 
       const top = document.createElement('div');
       top.className = 'scene-header-top-line';
+      top.style.cssText = `
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        direction: rtl;
+      `;
 
       const s1 = document.createElement('span');
       s1.className = 'scene-header-1';
+      s1.style.cssText = `
+        font-weight: bold;
+        font-size: 16pt;
+        color: hsl(var(--primary));
+      `;
       s1.textContent = sceneNum;
 
       const s2 = document.createElement('span');
       s2.className = 'scene-header-2';
+      s2.style.cssText = `
+        font-weight: normal;
+        font-size: 14pt;
+        color: hsl(var(--muted-foreground));
+      `;
       s2.textContent = timeLocation;
 
       top.appendChild(s1);
@@ -172,6 +234,13 @@ export class AdvancedPaginationEngine {
       if (place) {
         const s3 = document.createElement('div');
         s3.className = 'scene-header-3';
+        s3.style.cssText = `
+          text-align: center;
+          font-weight: bold;
+          margin: 0;
+          font-size: 13pt;
+          color: hsl(var(--foreground));
+        `;
         s3.textContent = place;
         wrap.appendChild(s3);
       }
@@ -185,6 +254,13 @@ export class AdvancedPaginationEngine {
     this.appendBlock(() => {
       const tr = document.createElement('div');
       tr.className = 'transition';
+      tr.style.cssText = `
+        text-align: center;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin: 1rem 0;
+        color: hsl(var(--primary));
+      `;
       tr.textContent = text;
       return tr;
     });
@@ -194,7 +270,15 @@ export class AdvancedPaginationEngine {
   appendDialogue(character: string, dialogue: string, parenthetical?: string) {
     this.appendBlock(() => {
       const char = document.createElement('div');
-      char.className = 'character';
+      char.className = 'character-name';
+      char.style.cssText = `
+        text-align: center;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin: 0rem auto 0 auto;
+        width: 2.5in;
+        color: hsl(var(--primary));
+      `;
       char.textContent = character;
       return char;
     });
@@ -203,17 +287,41 @@ export class AdvancedPaginationEngine {
       this.appendBlock(() => {
         const par = document.createElement('div');
         par.className = 'parenthetical';
+        par.style.cssText = `
+          text-align: center;
+          font-style: italic;
+          margin: 0 auto;
+          width: 2.0in;
+          color: hsl(var(--muted-foreground));
+        `;
         par.textContent = parenthetical;
         return par;
       });
     }
 
-    this.appendTextParagraph(dialogue, 'dialogue');
+    this.appendTextParagraph(dialogue, 'dialogue-text');
   }
 
   /** إضافة وصف حركي */
   appendAction(text: string) {
     this.appendTextParagraph(text, 'action');
+  }
+
+  /** إضافة البسملة */
+  appendBasmala(text: string) {
+    this.appendBlock(() => {
+      const basmala = document.createElement('div');
+      basmala.className = 'basmala';
+      basmala.style.cssText = `
+        text-align: left;
+        margin: 0 0 2rem 0;
+        font-weight: bold;
+        font-size: 18pt;
+        color: hsl(var(--primary));
+      `;
+      basmala.textContent = text;
+      return basmala;
+    });
   }
 
   /** الحصول على عدد الصفحات */
@@ -228,4 +336,111 @@ export class AdvancedPaginationEngine {
     this.pageNo = 0;
     this.addPage(true);
   }
+
+  /** الحصول على HTML النهائي */
+  getHTML(): string {
+    return this.host.innerHTML;
+  }
+
+  /** إنشاء صفحات من نص السيناريو */
+  static createPaginatedHTML(content: string): string {
+    if (typeof document === 'undefined') {
+      return `<div class="pages-host"><div class="page"><div class="page-content">${content}</div></div></div>`;
+    }
+
+    const host = document.createElement('div');
+    host.className = 'screenplay-pages-container';
+    host.style.cssText = `
+      background-color: #f5f5f5;
+      padding: 20px;
+      min-height: 100vh;
+    `;
+
+    document.body.appendChild(host);
+
+    try {
+      const engine = new AdvancedPaginationEngine(host);
+      
+      // تحليل المحتوى وإضافته للصفحات
+      const lines = content.split('\n');
+      
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        
+        if (!line) {
+          continue;
+        }
+        
+        // البسملة
+        if (/^\s*بسم\s+الله\s+الرحمن\s+الرحيم\s*$/.test(line)) {
+          engine.appendBasmala(line);
+          continue;
+        }
+        
+        // ترويسة المشهد
+        if (/^(مشهد|م\.)\s*(\d+)/i.test(line)) {
+          const match = line.match(/^(مشهد|م\.)\s*(\d+)\s*[-–—]?\s*(.*)/i);
+          if (match) {
+            const sceneNum = `${match[1]} ${match[2]}`;
+            const timeLocation = match[3] || '';
+            
+            // البحث عن المكان في السطر التالي
+            let place = '';
+            if (i + 1 < lines.length && lines[i + 1].trim()) {
+              place = lines[i + 1].trim();
+              i++; // تخطي السطر التالي
+            }
+            
+            engine.appendSceneHeader(sceneNum, timeLocation, place);
+          }
+          continue;
+        }
+        
+        // الانتقالات
+        if (/^(?:قطع|إلى|ذوبان|مزج|قطع إلى|خارج المشهد)/.test(line)) {
+          engine.appendTransition(line);
+          continue;
+        }
+        
+        // أسماء الشخصيات والحوار
+        if (/^[\u0600-\u06FF][^\n]*:/.test(line)) {
+          const characterName = line.replace(/:.*$/, '').trim();
+          const dialogueText = line.replace(/^[^:]*:\s*/, '').trim();
+          
+          if (dialogueText) {
+            engine.appendDialogue(characterName, dialogueText);
+          } else {
+            // البحث عن الحوار في الأسطر التالية
+            let dialogue = '';
+            let j = i + 1;
+            while (j < lines.length && lines[j].trim()) {
+              const nextLine = lines[j].trim();
+              if (/^(مشهد|م\.)\s*(\d+)/i.test(nextLine) || 
+                  /^[\u0600-\u06FF][^\n]*:/.test(nextLine) ||
+                  /^(?:قطع|إلى|ذوبان)/.test(nextLine)) {
+                break;
+              }
+              dialogue += (dialogue ? ' ' : '') + nextLine;
+              j++;
+            }
+            
+            if (dialogue) {
+              engine.appendDialogue(characterName, dialogue);
+              i = j - 1;
+            }
+          }
+          continue;
+        }
+        
+        // النصوص الحركية (افتراضي)
+        engine.appendAction(line);
+      }
+      
+      return `<div class="screenplay-pages-container">${host.innerHTML}</div>`;
+    } finally {
+      document.body.removeChild(host);
+    }
+  }
 }
+
+export default AdvancedPaginationEngine;

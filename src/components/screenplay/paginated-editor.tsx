@@ -32,11 +32,11 @@ export default function PaginatedEditor({ content, onContentChange }: PaginatedE
       let lineHeight = 1;
       
       // Scene headers take more space
-      if (line.match(/^(مشهد|م\.)\\s*\\d+/i)) {
+      if (line.match(/^(مشهد|م\.)\s*\d+/i)) {
         lineHeight = 3;
       }
       // Dialogue blocks take more space
-      else if (line.match(/^[أ-ي\\s]+:$/)) {
+      else if (line.match(/^[\u0600-\u06FF\s]+:$/)) {
         lineHeight = 2;
       }
       // Empty lines

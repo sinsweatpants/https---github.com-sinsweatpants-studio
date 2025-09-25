@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function ScreenplayEditor() {
   const [content, setContent] = useState("");
-  const [viewMode, setViewMode] = useState<'simple' | 'paginated'>('paginated');
+  const [viewMode, setViewMode] = useState<'simple' | 'paginated'>('simple');
   const [stats, setStats] = useState({
     scenes: 0,
     words: 0,

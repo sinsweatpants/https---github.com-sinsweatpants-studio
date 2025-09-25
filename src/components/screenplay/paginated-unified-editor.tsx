@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { AlignLeft, Undo, Redo, FileText, Layers } from "lucide-react";
 import { paginationEngine } from "@/lib/pagination-engine";
 import { useToast } from "@/hooks/use-toast";
+import Ruler from "./ruler";
 
 interface PaginatedUnifiedEditorProps {
   content: string;
@@ -78,7 +79,7 @@ export default function PaginatedUnifiedEditor({ content, onContentChange }: Pag
   // Calculate pagination and update display
   const updatePagination = useCallback((text: string) => {
     const elements = paginationEngine.analyzeContent(text);
-    const pages = paginationEngine.createPages(elements);
+    const pages = paginationEngine.createPages(text);
     setTotalPages(pages.length);
 
     // Update HTML with paginated content
@@ -329,22 +330,29 @@ export default function PaginatedUnifiedEditor({ content, onContentChange }: Pag
         </div>
       </div>
 
-      {/* Paginated Editor */}
-      <div
-        ref={editorRef}
-        className="screenplay-pages-container"
-        contentEditable={isEditing}
-        onInput={handleInput}
-        onPaste={handlePaste}
-        data-testid="editor-paginated"
-        suppressContentEditableWarning={true}
-        style={{
-          outline: 'none',
-          minHeight: '297mm',
-          background: '#f5f5f5',
-          padding: '20px',
-        }}
-      />
+      {/* Rulers */}
+      <div className="flex">
+        <Ruler orientation="vertical" />
+        <div className="flex-1">
+          <Ruler orientation="horizontal" />
+          {/* Paginated Editor */}
+          <div
+            ref={editorRef}
+            className="screenplay-pages-container"
+            contentEditable={isEditing}
+            onInput={handleInput}
+            onPaste={handlePaste}
+            data-testid="editor-paginated"
+            suppressContentEditableWarning={true}
+            style={{
+              outline: 'none',
+              minHeight: '297mm',
+              background: '#f5f5f5',
+              padding: '20px',
+            }}
+          />
+        </div>
+      </div>
     </>
   );
 }

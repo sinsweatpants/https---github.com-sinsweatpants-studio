@@ -141,3 +141,24 @@ export function analyzeContent(text: string): ScreenplayElement[] {
 
   return elements;
 }
+
+export function createPages(elements: ScreenplayElement[]): ScreenplayElement[][] {
+  // Dummy implementation for now, replace with actual logic
+  return [elements];
+}
+
+export function generatePaginatedHTML(text: string): string {
+  // Use createPagedHTML from screenplay-parser for actual implementation
+  const { createPagedHTML } = require('./screenplay-parser');
+  return createPagedHTML(text);
+}
+
+// Export unified pagination engine object
+export const paginationEngine = {
+  analyzeContent,
+  generatePaginatedHTML,
+  createPages: (text: string) => {
+    const elements = analyzeContent(text);
+    return [elements]; // Simple implementation - return single page with all elements
+  }
+};

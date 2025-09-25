@@ -52,103 +52,118 @@ function isCharacterName(line: string): boolean {
   return characterPattern.test(line);
 }
 
+// Helper function to check if line is scene header start
+function isSceneHeaderStart(line: string): boolean {
+  return line.match(/^(مشهد|م\.)\s*(\d+)/i) !== null;
+}
+
 // Enhanced Arabic screenplay parser with improved pattern recognition
 export function parseAndFormat(text: string): string {
   if (!text) return '';
 
   const lines = text.split('\n');
   let formattedHTML = '';
-
-  const actionStyle = styleObjectToString(formatStyles.action);
-  const basmalaStyle = styleObjectToString(formatStyles.basmala);
-  const transitionStyle = styleObjectToString(formatStyles.transition);
+  let currentCharacter: string | null = null;
   
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
+  // Initialize output structure
+  const out: { [key: string]: string[] } = {
+    'scene-header-1': [],
+    'scene-header-2': [],
+    'scene-header-3': []
+  };
+  
+  for (let idx = 0; idx < lines.length; idx++) {
+    const line = lines[idx].trim();
 
     // Handle empty lines
     if (!line) {
-      formattedHTML += `<div style="${actionStyle}"><br></div>`;
+      formattedHTML += `<div class="action"><br></div>`;
       continue;
     }
 
-    // تطبيق ترتيب الأولوية وفق القواعد المحددة:
-    // 1. Basmala detection - البسملة (بدقة عالية)
+    // 1) Basmala detection - البسملة (بدقة عالية)
     if (isBasmala(line)) {
-      formattedHTML += `<div style="${basmalaStyle}">${escapeHtml(line)}</div>`;
+      formattedHTML += `<div class="basmala">${escapeHtml(line)}</div>`;
+      currentCharacter = null;
+      continue;
     }
 
-    // 2. Scene header detection - رأس المشهد (أولوية ثانية)
-    else if (line.match(/^(مشهد|م\.)\s*(\d+)/i)) {
-      const sceneHeaderParts = SceneHeaderExtractor.extractSceneHeaderParts(lines, i);
-      if (sceneHeaderParts) {
-        const sceneHeaderTopLineStyle = styleObjectToString(formatStyles['scene-header-top-line']);
-        const sceneHeader3Style = styleObjectToString(formatStyles['scene-header-3']);
-
+    // 2) Scene Header (مع تجميع)
+    if (isSceneHeaderStart(line)) {
+      const parts = SceneHeaderExtractor.extractSceneHeaderParts(lines, idx);
+      if (parts) {
+        const { sceneNum, timeLocation, place, consumedLines } = parts;
+        out['scene-header-1'].push(sceneNum);
+        if (timeLocation) out['scene-header-2'].push(timeLocation);
+        if (place) out['scene-header-3'].push(place);
+        
         formattedHTML += `
           <div class="scene-header-container">
-            <div style="${sceneHeaderTopLineStyle}">
-              <span class="scene-header-1">${escapeHtml(sceneHeaderParts.sceneNum)}</span>
-              <span class="scene-header-2">${escapeHtml(sceneHeaderParts.timeLocation)}</span>
+            <div class="scene-header-top-line">
+              <span class="scene-header-1">${escapeHtml(sceneNum)}</span>
+              <span class="scene-header-2">${escapeHtml(timeLocation)}</span>
             </div>
-            ${sceneHeaderParts.place ? `<div style="${sceneHeader3Style}">${escapeHtml(sceneHeaderParts.place)}</div>` : ''}
+            ${place ? `<div class="scene-header-3">${escapeHtml(place)}</div>` : ''}
           </div>`;
-
-        // Skip the consumed lines
-        i += sceneHeaderParts.consumedLines - 1;
+        
+        idx += (consumedLines - 1);
+        currentCharacter = null;
+        continue;
       }
     }
 
     // 3. Transition detection - مؤشرات الانتقال (أولوية ثالثة)
-    else if (isTransition(line)) {
-      formattedHTML += `<div style="${transitionStyle}">${escapeHtml(line)}</div>`;
+    if (isTransition(line)) {
+      formattedHTML += `<div class="transition">${escapeHtml(line)}</div>`;
+      currentCharacter = null;
+      continue;
     }
 
     // 4. Character name detection - اسم الشخصية (أولوية رابعة)
-    else if (isCharacterName(line)) {
-      const characterStyle = styleObjectToString(formatStyles.character);
-      const parentheticalStyle = styleObjectToString(formatStyles.parenthetical);
-      const dialogueStyle = styleObjectToString(formatStyles.dialogue);
-
+    if (isCharacterName(line)) {
       // Extract character name (remove colon)
       const characterName = line.replace(/:\s*$/, '').trim();
-      formattedHTML += `<div style="${characterStyle}">${escapeHtml(characterName)}</div>`;
+      currentCharacter = characterName;
+      
+      formattedHTML += `<div class="dialogue-block">`;
+      formattedHTML += `<div class="character-name">${escapeHtml(characterName)}</div>`;
 
       // Look for dialogue and parentheticals on following lines
-      i++; // Move to next line
-      while (i < lines.length && lines[i].trim()) {
-        const nextLine = lines[i].trim();
+      idx++; // Move to next line
+      while (idx < lines.length && lines[idx].trim()) {
+        const nextLine = lines[idx].trim();
 
         // Check if next line is a new structural element
         if (isBasmala(nextLine) ||
-            nextLine.match(/^(مشهد|م\.)\s*(\d+)/i) ||
+            isSceneHeaderStart(nextLine) ||
             isTransition(nextLine) ||
             isCharacterName(nextLine)) {
-          i--; // Step back so main loop processes this line
+          idx--; // Step back so main loop processes this line
           break;
         }
 
         // Process parenthetical or dialogue
         if (isParenthetical(nextLine)) {
-          formattedHTML += `<div style="${parentheticalStyle}">${escapeHtml(nextLine)}</div>`;
+          formattedHTML += `<div class="parenthetical">${escapeHtml(nextLine)}</div>`;
         } else {
-          formattedHTML += `<div style="${dialogueStyle}">${escapeHtml(nextLine)}</div>`;
+          formattedHTML += `<div class="dialogue-text">${escapeHtml(nextLine)}</div>`;
         }
-        i++;
+        idx++;
       }
-      i--; // Adjust for main loop increment
+      formattedHTML += `</div>`; // Close dialogue-block
+      idx--; // Adjust for main loop increment
+      continue;
     }
 
     // 5. Parenthetical detection (standalone) - الإرشادات المنفردة (أولوية خامسة)
-    else if (isParenthetical(line)) {
-      const parentheticalStyle = styleObjectToString(formatStyles.parenthetical);
-      formattedHTML += `<div style="${parentheticalStyle}">${escapeHtml(line)}</div>`;
+    if (isParenthetical(line)) {
+      formattedHTML += `<div class="parenthetical">${escapeHtml(line)}</div>`;
+      continue;
     }
 
     // 6. Default to action - الافتراضي هو السرد الحركي (آخر خيار)
-    else {
-      formattedHTML += `<div style="${actionStyle}">${escapeHtml(line)}</div>`;
-    }
+    formattedHTML += `<div class="action">${escapeHtml(line)}</div>`;
+    currentCharacter = null;
   }
   
   return formattedHTML;
